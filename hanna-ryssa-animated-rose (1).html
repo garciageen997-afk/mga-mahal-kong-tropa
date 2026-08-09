@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hanna & Ryssa 🌹</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #351329 0%, #120914 48%, #050307 100%);
+    color: white;
+    font-family: Georgia, serif;
+}
+
+/* =========================
+   OPENING SCREEN
+========================= */
+
+.opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, #3a142c, #0c0710 65%, #030204);
+
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.open-content {
+    padding: 30px;
+    animation: openingAppear 1.5s ease;
+}
+
+@keyframes openingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.open-rose {
+    font-size: 75px;
+    margin-bottom: 20px;
+    filter:
+        drop-shadow(0 0 10px #ff174f)
+        drop-shadow(0 0 30px rgba(255, 23, 79, .7));
+
+    animation: roseFloat 3s ease-in-out infinite;
+}
+
+@keyframes roseFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.open-content h2 {
+        font-size: 32px;
+        font-weight: normal;
+        margin-bottom: 10px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #fff,
+                #ff9fbd,
+                #fff
+            );
+
+        background-size: 200%;
+
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        color: transparent;
+
+        animation: shine 4s linear infinite;
+}
+
+.open-content p {
+    color: #d8aabd;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+/* BUTTON */
+
+.open-button {
+    border: 1px solid rgba(255, 130, 170, .7);
+    background: rgba(255, 40, 100, .12);
+    color: white;
+
+    padding: 15px 35px;
+    border-radius: 50px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(255, 30, 100, .3),
+        inset 0 0 15px rgba(255, 30, 100, .08);
+
+    transition: .4s ease;
+
+    animation: buttonGlow 2s infinite alternate;
+}
+
+.open-button:hover {
+    background: rgba(255, 40, 100, .3);
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 30px rgba(255, 30, 100, .6),
+        0 0 60px rgba(255, 30, 100, .25);
+}
+
+@keyframes buttonGlow {
+    from {
+        box-shadow: 0 0 12px rgba(255, 30, 100, .25);
+    }
+
+    to {
+        box-shadow: 0 0 28px rgba(255, 30, 100, .55);
+    }
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transform: scale(.95);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+
+    padding: 20px;
+}
+
+.main.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.glow {
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 45, 120, .13);
+
+    filter: blur(100px);
+
+    animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        transform: scale(.8);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: .9;
+    }
+}
+
+
+/* CARD */
+
+.card {
+    position: relative;
+
+    width: min(90%, 600px);
+
+    padding: 50px 30px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    background: rgba(255,255,255,.045);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 50px rgba(255,45,120,.15),
+        inset 0 0 30px rgba(255,255,255,.025);
+}
+
+
+/* =========================
+   ROSE
+========================= */
+
+.rose {
+    position: relative;
+
+    width: 130px;
+    height: 140px;
+
+    margin: 0 auto 25px;
+
+    animation: roseFloat 3s ease-in-out infinite;
+}
+
+.rose-center {
+    position: absolute;
+
+    left: 50%;
+    top: 40%;
+
+    transform: translate(-50%, -50%);
+
+    width: 42px;
+    height: 42px;
+
+    background: #ff174f;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px #ff174f,
+        0 0 35px rgba(255,23,79,.7);
+}
+
+.petal {
+    position: absolute;
+
+    width: 48px;
+    height: 65px;
+
+    background:
+        linear-gradient(145deg, #ff4775, #a50032);
+
+    border-radius: 50% 50% 45% 45%;
+
+    box-shadow:
+        0 0 15px rgba(255,30,90,.35);
+}
+
+.p1 {
+    left: 41px;
+    top: 8px;
+}
+
+.p2 {
+    left: 15px;
+    top: 25px;
+    transform: rotate(-55deg);
+}
+
+.p3 {
+    right: 15px;
+    top: 25px;
+    transform: rotate(55deg);
+}
+
+.p4 {
+    left: 23px;
+    top: 48px;
+    transform: rotate(-25deg);
+}
+
+.p5 {
+    right: 23px;
+    top: 48px;
+    transform: rotate(25deg);
+}
+
+.stem {
+    position: absolute;
+
+    left: 63px;
+    top: 78px;
+
+    width: 5px;
+    height: 60px;
+
+    background: #26733c;
+
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+
+    width: 35px;
+    height: 18px;
+
+    background: #32894b;
+
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    left: 30px;
+    top: 100px;
+
+    transform: rotate(-25deg);
+}
+
+.leaf.right {
+    right: 28px;
+    top: 112px;
+
+    transform:
+        rotate(25deg)
+        scaleX(-1);
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.small {
+    color: #ff9dbb;
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 52px);
+
+    font-weight: normal;
+
+    margin-bottom: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #ff9fbd,
+            #fff
+        );
+
+    background-size: 200%;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200%;
+    }
+}
+
+.message {
+    color: #eadde3;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    max-width: 450px;
+
+    margin: auto;
+}
+
+.heart {
+    margin-top: 25px;
+
+    font-size: 25px;
+
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-heart {
+    position: fixed;
+
+    bottom: -30px;
+
+    color: rgba(255,120,160,.7);
+
+    pointer-events: none;
+
+    animation:
+        rise linear forwards;
+}
+
+@keyframes rise {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px) {
+
+    .open-content h2 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 40px 20px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<div class="opening" id="opening">
+
+    <div class="open-content">
+
+        <div class="open-rose">
+            🌹
+        </div>
+
+        <h2>A little something for you</h2>
+
+        <p>
+            Hanna & Ryssa ❤️
+        </p>
+
+        <button
+            class="open-button"
+            onclick="openLetter()">
+
+            Open for You ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     MAIN PAGE
+========================= -->
+
+<div class="main" id="main">
+
+    <div class="glow"></div>
+
+    <div class="card">
+
+
+        <!-- ROSE -->
+
+        <div class="rose">
+
+            <div class="petal p1"></div>
+
+            <div class="petal p2"></div>
+
+            <div class="petal p3"></div>
+
+            <div class="petal p4"></div>
+
+            <div class="petal p5"></div>
+
+            <div class="rose-center"></div>
+
+            <div class="stem"></div>
+
+            <div class="leaf left"></div>
+
+            <div class="leaf right"></div>
+
+        </div>
+
+
+
+        <div class="small">
+            A little something for you
+        </div>
+
+
+        <h1>
+            Hanna & Ryssa ❤️
+        </h1>
+
+
+        <p class="message">
+
+            For both of you, Hanna and Ryssa ❤️
+
+            <br><br>
+
+            You both deserve beautiful things,
+            warm smiles, and all the happiness
+            this world can give.
+
+            <br><br>
+
+            Keep shining, keep smiling,
+            and never forget how special
+            you both are. 🌹
+
+        </p>
+
+
+        <div class="heart">
+            ❤️
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   OPEN BUTTON
+========================= */
+
+function openLetter() {
+
+    const opening =
+        document.getElementById("opening");
+
+    const main =
+        document.getElementById("main");
+
+
+    opening.classList.add("hide");
+
+    setTimeout(() => {
+
+        main.classList.add("show");
+
+    }, 400);
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className =
+        "floating-heart";
+
+    heart.innerHTML =
+        ["❤️","💗","💕","💖","🌹"]
+        [Math.floor(Math.random() * 5)];
+
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+
+    heart.style.fontSize =
+        (14 + Math.random() * 15) + "px";
+
+
+    const duration =
+        5 + Math.random() * 6;
+
+
+    heart.style.animationDuration =
+        duration + "s";
+
+
+    document.body.appendChild(heart);
+
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, duration * 1000);
+
+}
+
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
